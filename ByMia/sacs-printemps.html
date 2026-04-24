@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacs à Main Printemps 2025 — Ma Sélection | ByMia</title>
+<meta name="description" content="Ma sélection de sacs à main printemps 2025 : cabas, sac baguette, mini bag. Les modèles qui valent vraiment leur prix à tous les budgets.">
+<link rel="stylesheet" href="style.css">
+<style>
+.article-hero {
+  padding-top: var(--nav-h);
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.article-hero-left {
+  background: var(--soft);
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.article-hero-right {
+  background: var(--stone, #e0dbd5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem;
+  position: relative; overflow: hidden;
+}
+.article-hero-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(180,170,160,0.4));
+}
+
+.article-meta { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+.article-cat {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--accent);
+  border: 1px solid var(--accent); padding: 0.35rem 0.8rem;
+}
+.article-date, .article-read {
+  font-size: 0.7rem; font-weight: 300; color: rgba(248,245,240,0.45);
+}
+.article-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--cream); margin-bottom: 1.5rem;
+}
+.article-title em { font-style: italic; color: var(--accent); }
+.article-intro-short {
+  font-size: 0.92rem; font-weight: 300; line-height: 1.9;
+  color: rgba(248,245,240,0.6); max-width: 420px;
+}
+
+.article-body { max-width: 740px; margin: 0 auto; padding: 6rem 2rem; }
+
+.article-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300; line-height: 1.6;
+  color: var(--soft); margin-bottom: 3rem;
+  padding-bottom: 3rem; border-bottom: 1px solid var(--beige);
+}
+.article-lead em { font-style: italic; color: var(--accent); }
+
+.article-text p {
+  font-size: 0.95rem; font-weight: 300; line-height: 1.95;
+  color: var(--muted); margin-bottom: 1.5rem;
+}
+.article-text p strong { font-weight: 500; color: var(--charcoal); }
+
+.article-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; line-height: 1.1;
+  color: var(--charcoal); margin: 4rem 0 1.5rem;
+}
+.article-h2 em { font-style: italic; color: var(--accent); }
+
+.product-inline {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 2rem; align-items: start;
+  border: 1px solid var(--beige); border-radius: 4px;
+  padding: 2rem; margin: 2.5rem 0;
+  transition: border-color 0.25s; text-decoration: none; color: inherit;
+}
+.product-inline:hover { border-color: var(--accent); }
+.product-inline-img {
+  width: 200px; aspect-ratio: 3/4;
+  background: var(--beige); border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; flex-shrink: 0; overflow: hidden;
+}
+.product-inline-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-inline-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300;
+  color: var(--beige); line-height: 1; margin-bottom: 0.5rem;
+}
+.product-inline-brand {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+}
+.product-inline-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; line-height: 1.2;
+  margin-bottom: 0.8rem; color: var(--charcoal);
+}
+.product-inline-desc {
+  font-size: 0.85rem; font-weight: 300; line-height: 1.8;
+  color: var(--muted); margin-bottom: 1.2rem;
+}
+.product-inline-footer { display: flex; align-items: center; gap: 1.5rem; }
+.product-inline-price { font-size: 1rem; font-weight: 300; color: var(--accent); }
+.product-inline-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--charcoal);
+  border-bottom: 1px solid var(--charcoal); padding-bottom: 2px;
+  transition: all 0.22s;
+}
+.product-inline:hover .product-inline-btn { color: var(--accent); border-color: var(--accent); }
+
+.style-tip {
+  background: var(--beige); border-left: 3px solid var(--accent);
+  padding: 1.8rem 2rem; margin: 3rem 0; border-radius: 0 4px 4px 0;
+}
+.style-tip-label {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.7rem; display: block;
+}
+.style-tip p { font-size: 0.9rem; font-weight: 300; line-height: 1.8; color: var(--soft); margin: 0 !important; }
+.style-tip p strong { font-weight: 500; }
+
+/* Budget badges */
+.budget-badge {
+  display: inline-block; font-size: 0.58rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem; border-radius: 2px; margin-left: 0.5rem;
+}
+.budget-mini { background: #dcfce7; color: #15803d; }
+.budget-mid  { background: #fef3c7; color: #b45309; }
+.budget-luxe { background: #fce7f3; color: #be185d; }
+
+.summary-table {
+  width: 100%; border-collapse: collapse; margin: 3rem 0; font-size: 0.85rem;
+}
+.summary-table th {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0.8rem 1rem; text-align: left;
+  border-bottom: 2px solid var(--beige);
+}
+.summary-table td {
+  padding: 1rem; border-bottom: 1px solid var(--beige);
+  font-weight: 300; color: var(--soft); vertical-align: middle;
+}
+.summary-table tr:hover td { background: rgba(232,224,213,0.3); }
+.summary-table .td-name { font-weight: 400; color: var(--charcoal); }
+.summary-table a {
+  color: var(--accent); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border-bottom: 1px solid rgba(184,154,120,0.4);
+  padding-bottom: 1px;
+}
+
+.affil-note {
+  font-size: 0.7rem; font-weight: 300; color: var(--muted); font-style: italic;
+}
+
+.share-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 2rem 0; border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige); margin: 4rem 0 2rem;
+}
+.share-label {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+}
+.share-btn {
+  padding: 0.55rem 1.2rem; border-radius: 50px;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--beige); color: var(--muted);
+  transition: all 0.22s; cursor: pointer; background: transparent;
+}
+.share-btn:hover { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+.share-btn.pinterest:hover { background: #e60023; border-color: #e60023; }
+
+.conclusion {
+  background: var(--charcoal); padding: 5rem; margin-top: 6rem; text-align: center;
+}
+.conclusion h2 {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+  font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 1.2rem;
+}
+.conclusion h2 em { font-style: italic; color: var(--accent); }
+.conclusion p {
+  font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+  color: rgba(248,245,240,0.55); max-width: 480px; margin: 0 auto 2.5rem;
+}
+
+.related { padding: 6rem 5rem; }
+.related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.related-card { display: block; text-decoration: none; color: inherit; transition: transform 0.3s; }
+.related-card:hover { transform: translateY(-5px); }
+.related-img {
+  width: 100%; aspect-ratio: 4/3; border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin-bottom: 1rem;
+}
+.related-cat {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
+}
+.related-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 400; line-height: 1.3; color: var(--charcoal);
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- HERO -->
+<section class="article-hero">
+  <div class="article-hero-left anim-up d1">
+    <div class="article-meta">
+      <span class="article-cat">Accessoires</span>
+      <span class="article-date">Avril 2025</span>
+      <span class="article-read">6 min de lecture</span>
+    </div>
+    <h1 class="article-title">
+      Les sacs à main<br>qui valent vraiment<br><em>leur prix.</em>
+    </h1>
+    <p class="article-intro-short">
+      Cabas élégant, sac baguette tendance ou mini bag — ma sélection à tous les budgets. Les modèles que je porterais toute ma vie.
+    </p>
+  </div>
+  <div style="width:320px; height:420px; background-image:url('images/Sac cover 2.jpg'); background-size:cover; background-position:50% 30%; border-radius:4px; margin:auto;">
+</section>
+
+<!-- BODY -->
+<div class="article-body">
+
+  <p class="article-lead">
+    Un bon sac, c'est <em>l'accessoire qui change tout</em>. Il peut élever une tenue basique au rang de tenue soignée — ou au contraire, tirer vers le bas une belle pièce. Voici mes favoris cette saison.
+  </p>
+
+  <div class="article-text">
+    <p>J'ai longtemps acheté des sacs bon marché que je remplaçais tous les six mois. Résultat : un dressing plein de sacs moyens et aucun vrai coup de cœur. Depuis que j'ai changé d'approche — <strong>moins de sacs, mais mieux choisis</strong> — je ne reviens pas en arrière.</p>
+    <p>Voici ma sélection printemps à tous les budgets : du sac tendance abordable au vrai investissement qui dure des années.</p>
+  </div>
+
+  <!-- CABAS -->
+  <h2 class="article-h2">Les <em>cabas</em> & totes</h2>
+  <div class="article-text">
+    <p>Le cabas est le sac le plus pratique du quotidien. Assez grand pour tout contenir, assez élégant pour aller au bureau. En toile, en cuir ou en raphia pour le printemps — c'est la pièce indispensable.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7sjbnczigp" target="_blank" class="product-inline">
+    <img src="images/Sac cabas.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">01</div>
+      <div class="product-inline-brand">Shein <span class="budget-badge budget-mini">Petit budget</span></div>
+      <h3 class="product-inline-name">Cabas en toile structurée</h3>
+      <p class="product-inline-desc">
+        Grand, léger, pratique — ce cabas passe du bureau aux courses sans effort. La toile structurée lui donne un look soigné même quand il est bien rempli. Mon choix budget de la saison.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">4,53 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://onelink.shein.com/2/5m7suxxwotnw" target="_blank" class="product-inline">
+    <img src="images/Tote bag.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">02</div>
+      <div class="product-inline-brand">Shein <span class="budget-badge budget-mid">Milieu de gamme</span></div>
+      <h3 class="product-inline-name">Tote bag en cuir véritable</h3>
+      <p class="product-inline-desc">
+        L'investissement qui dure 10 ans. Le cuir se patine avec le temps et devient encore plus beau. Une anses solides, un intérieur bien organisé — c'est le sac parfait pour les femmes actives.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">9,37 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="style-tip">
+    <span class="style-tip-label">✦ Conseil style</span>
+    <p>Pour le printemps, optez pour un cabas en <strong>couleur neutre</strong> (beige, camel, blanc cassé) — il s'accorde avec tout et donne instantanément un effet "tenue pensée". Évitez le noir qui alourdit les looks de saison.</p>
+  </div>
+
+  <!-- SAC BAGUETTE -->
+  <h2 class="article-h2">Les sacs <em>baguette</em></h2>
+  <div class="article-text">
+    <p>Le sac baguette est la tendance qui ne part pas. Porté sous le bras, il donne une allure parisienne immédiate. Parfait pour les soirées ou les journées où vous voulez voyager léger avec style.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7t2s3br9jw" target="_blank" class="product-inline">
+    <img src="images/Sac baguette.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">03</div>
+      <div class="product-inline-brand">Shein <span class="budget-badge budget-mini">Petit budget</span></div>
+      <h3 class="product-inline-name">Sac baguette façon cuir</h3>
+      <p class="product-inline-desc">
+        La version accessible du sac baguette iconique. La façon cuir est très convaincante et dure bien dans le temps. Disponible en beige, noir et cognac — j'ai craqué pour le cognac cette saison.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">8,68 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://onelink.shein.com/2/5m7t49d5tg5s" target="_blank" class="product-inline">
+    <img src="images/Sac baguette en cuir.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">04</div>
+      <div class="product-inline-brand">Shein <span class="budget-badge budget-luxe">Investissement</span></div>
+      <h3 class="product-inline-name">Sac baguette en cuir pleine fleur</h3>
+      <p class="product-inline-desc">
+        La version luxe qui vaut vraiment son prix. Le cuir pleine fleur vieillit magnifiquement — dans 5 ans il sera encore plus beau qu'aujourd'hui. Un achat coup de cœur que je ne regrette pas.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">11,48 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="style-tip">
+    <span class="style-tip-label">✦ Conseil style</span>
+    <p>Le sac baguette se porte <strong>sous le bras</strong>, coincé entre le bras et le corps — pas à l'épaule comme un sac classique. C'est ce port spécifique qui donne cet effet "parisienne" si caractéristique.</p>
+  </div>
+
+  <!-- MINI BAG -->
+  <h2 class="article-h2">Les <em>mini bags</em></h2>
+  <div class="article-text">
+    <p>Pour les soirées et les weekends, le mini bag est indispensable. Il force à n'emporter que l'essentiel — et paradoxalement, vous vous sentez plus légère et plus élégante.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7t87fdwp4d" target="_blank" class="product-inline">
+    <img src="images/Mini bag.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">05</div>
+      <div class="product-inline-brand">Shein <span class="budget-badge budget-mid">Milieu de gamme</span></div>
+      <h3 class="product-inline-name">Mini bag </h3>
+      <p class="product-inline-desc">
+        La chaîne dorée élève instantanément le look. Ce mini bag passe parfaitement de la journée au soir — avec un jean le midi, avec une robe le soir. La fermeture magnétique est très pratique.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">9,25 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- TABLEAU RÉCAP -->
+  <h2 class="article-h2">Le récap <em>rapide</em></h2>
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Sac</th>
+        <th>Style</th>
+        <th>Budget</th>
+        <th>Lien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td class="td-name">Cabas en toile structurée</td>
+        <td>Quotidien</td>
+        <td>4,53 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7sjbnczigp" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td class="td-name">Tote bag en cuir véritable</td>
+        <td>Bureau</td>
+        <td>9,37 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7suxxwotnw" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td class="td-name">Sac baguette façon cuir</td>
+        <td>Casual chic</td>
+        <td>8,68 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7t2s3br9jw" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td class="td-name">Sac baguette cuir pleine fleur</td>
+        <td>Investissement</td>
+        <td>11,48 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7t49d5tg5s" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td class="td-name">Mini bag </td>
+        <td>Soirée</td>
+        <td>9,25 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7t87fdwp4d" target="_blank">Voir →</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="affil-note">* Liens affiliés — si vous achetez via mes liens, je touche une petite commission sans frais supplémentaires pour vous. Merci pour votre soutien 🌿</p>
+
+  <!-- SHARE -->
+  <div class="share-bar">
+    <span class="share-label">Partager</span>
+    <a href="https://pinterest.com/pin/create/button/?url=https://bymia.netlify.app/sacs-printemps.html" target="_blank" class="share-btn pinterest">Pinterest</a>
+    <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href);this.textContent='✓ Copié !';setTimeout(()=>this.textContent='Copier le lien',2000)">Copier le lien</button>
+  </div>
+
+</div>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <h2>Trouvé votre<br>sac <em>printemps ?</em></h2>
+  <p>Dites-moi en commentaire quel modèle vous a le plus tentée ! Et retrouvez toutes mes sélections mode sur la page Coups de cœur.</p>
+  <a href="coups.html" class="btn btn-accent" style="display:inline-flex;">Voir toutes mes sélections</a>
+</section>
+
+<!-- ARTICLES LIÉS -->
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-text">
+    <span class="eyebrow">Newsletter</span>
+    <h2>Ne ratez aucune<br><em>sélection.</em></h2>
+    <p>Chaque semaine dans votre boîte mail.</p>
+  </div>
+  <form class="newsletter-form" onsubmit="handleNews(event)">
+    <input type="email" placeholder="votre@email.com" required>
+    <button type="submit">S'abonner</button>
+  </form>
+</section>
+
+</main>
+<script src="shared.js"></script>
+<script>
+function handleNews(e) {
+  e.preventDefault();
+  const b = e.target.querySelector('button');
+  b.textContent = '✓ Merci !'; b.style.background = '#5a8a5a';
+  setTimeout(() => { b.textContent = "S'abonner"; b.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>

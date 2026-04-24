@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — ByMia Mode & Style</title>
+<meta name="description" content="Le blog mode et style de ByMia. Bientôt disponible.">
+<link rel="stylesheet" href="style.css">
+<style>
+.coming-soon {
+  min-height: calc(100vh - var(--nav-h));
+  padding-top: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 2rem;
+}
+.coming-soon .eyebrow { color: var(--accent); }
+.coming-soon h1 {
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.05;
+}
+.coming-soon h1 em { font-style: italic; color: var(--accent); }
+.coming-soon p {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 420px;
+}
+.coming-soon .btn { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="coming-soon anim-up d1">
+    <span class="eyebrow">Le blog</span>
+    <h1>Articles<br><em>bientôt.</em></h1>
+    <p>De nouveaux articles mode, style et capsule wardrobe arrivent très prochainement. En attendant, découvrez mes sélections affiliation.</p>
+    <a href="coups.html" class="btn btn-dark">Voir mes coups de cœur</a>
+  </section>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

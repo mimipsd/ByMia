@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByMia — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F4EF;
+    --sand: #EDE4D8;
+    --sand2: #DDD0BF;
+    --taupe: #C4A882;
+    --brown: #8B6B4A;
+    --dark: #28201C;
+    --text: #3E332C;
+    --muted: #A0887A;
+    --green: #5A8A6A;
+    --red: #A05A5A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--dark);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: white;
+    letter-spacing: 4px;
+  }
+
+  .logo em { color: var(--taupe); font-style: italic; }
+
+  .admin-badge {
+    background: var(--taupe);
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  /* ── PANELS ── */
+  .panel {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(40,32,28,0.06);
+  }
+
+  .panel-full { grid-column: 1 / -1; }
+
+  .panel-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--dark);
+  }
+
+  .panel-head .count {
+    background: var(--sand);
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+
+  .panel-body { padding: 20px; }
+
+  /* ── FORM ── */
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  input, textarea, select {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--cream);
+    border: 1px solid var(--sand2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--taupe);
+    background: white;
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── PRODUIT ROWS IN FORM ── */
+  .products-section {
+    border: 1px solid var(--sand);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .products-head {
+    background: var(--sand);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .products-head span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brown);
+    font-weight: 500;
+  }
+
+  .btn-add-prod {
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-family: 'Jost', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-add-prod:hover { background: var(--brown); }
+
+  .prod-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+  .prod-item {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: relative;
+  }
+
+  .prod-item input { font-size: 12px; padding: 8px 10px; }
+
+  .prod-photo-zone {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 4px;
+  }
+  .prod-photo-thumb {
+    width: 48px; height: 48px; border-radius: 8px;
+    object-fit: cover; border: 1px solid var(--beige);
+    display: none;
+  }
+  .prod-photo-btn {
+    font-size: 11px; padding: 6px 12px;
+    border: 1px dashed var(--taupe); border-radius: 6px;
+    background: var(--cream); color: var(--brown);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .prod-photo-btn:hover { background: var(--beige); }
+
+  .prod-delete {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+
+  .prod-delete:hover { background: #fee; color: var(--red); }
+
+  .btn-edit {
+    background: none; border: 1px solid var(--taupe);
+    color: var(--brown); cursor: pointer; font-size: 13px;
+    padding: 3px 8px; border-radius: 4px; transition: all 0.15s;
+  }
+  .btn-edit:hover { background: var(--beige); }
+
+  .edit-mode-bar {
+    display: none;
+    background: #fff3cd; border: 1px solid #ffc107;
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 12px; color: #856404;
+    margin-bottom: 12px; align-items: center; gap: 8px;
+  }
+  .edit-mode-bar.visible { display: flex; }
+  .edit-mode-bar button {
+    margin-left: auto; font-size: 11px; padding: 3px 8px;
+    border: 1px solid #856404; border-radius: 4px;
+    background: none; color: #856404; cursor: pointer;
+  }
+
+  /* ── PHOTO UPLOAD ── */
+  .upload-zone {
+    border: 2px dashed var(--sand2);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--taupe); background: white; }
+
+  .upload-zone input { display: none; }
+
+  .upload-icon { font-size: 28px; margin-bottom: 8px; }
+
+  .upload-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .upload-text strong { color: var(--brown); }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .preview-item {
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    background: var(--sand);
+  }
+
+  .preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .preview-item .del-img {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .btn-publish {
+    flex: 1;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-publish:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .btn-draft {
+    background: var(--sand);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-draft:hover { background: var(--sand2); }
+
+  /* ── PUBLISHED LIST ── */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pub-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--cream);
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+
+  .pub-item:hover { background: var(--sand); }
+
+  .pub-thumb {
+    width: 44px;
+    height: 54px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--sand2);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    overflow: hidden;
+  }
+
+  .pub-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pub-info { flex: 1; min-width: 0; }
+
+  .pub-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pub-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .pub-actions { display: flex; gap: 6px; }
+
+  .btn-edit, .btn-del {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-family: 'Jost', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-edit { background: var(--sand2); color: var(--text); }
+  .btn-edit:hover { background: var(--taupe); color: white; }
+  .btn-del { background: #feeaea; color: var(--red); }
+  .btn-del:hover { background: var(--red); color: white; }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--muted);
+  }
+
+  .empty-state .empty-icon { font-size: 32px; margin-bottom: 8px; }
+  .empty-state p { font-size: 13px; line-height: 1.5; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(40,32,28,0.05);
+  }
+
+  .stat-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--dark);
+  }
+
+  .stat-l {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    padding: 12px 24px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); }
+
+  /* ── VIEW PAGE BTN ── */
+  .view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--taupe);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+
+  .view-btn:hover { background: var(--brown); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">By<em>Mia</em></div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="coups.html" target="_blank" class="view-btn">👁 Voir la page</a>
+    <div class="admin-badge">Admin</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="panel-full stats-bar" style="display:grid;">
+    <div class="stat-card">
+      <div class="stat-n" id="stat-looks">0</div>
+      <div class="stat-l">Looks publiés</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" id="stat-products">0</div>
+      <div class="stat-l">Produits linkés</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" id="stat-clicks">0</div>
+      <div class="stat-l">Clics affiliés</div>
+    </div>
+  </div>
+
+  <!-- ═══ FORM : Ajouter un look ═══ -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Ajouter un look</h2>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+
+        <!-- Titre -->
+        <div class="field">
+          <div class="edit-mode-bar" id="edit-mode-bar">
+            ✏️ Mode modification — look en cours d'édition
+            <button onclick="cancelEdit()">Annuler</button>
+          </div>
+          <label>Titre du look *</label>
+          <input type="text" id="f-title" placeholder="ex: 3 looks avec des ballerines 🩰">
+        </div>
+
+        <!-- TikTok -->
+        <div class="field">
+          <label>Lien TikTok</label>
+          <input type="url" id="f-tiktok" placeholder="https://tiktok.com/@bymia_/video/...">
+          <div class="hint">Le lien de ta vidéo TikTok</div>
+        </div>
+
+        <!-- Vues TikTok -->
+        <div class="field">
+          <label>Vues TikTok</label>
+          <input type="text" id="f-views" placeholder="ex: 22k">
+        </div>
+
+        <!-- Saison -->
+        <div class="field">
+          <label>Saison</label>
+          <select id="f-season">
+            <option>Printemps 2025</option>
+            <option>Été 2025</option>
+            <option>Automne 2025</option>
+            <option>Hiver 2025</option>
+          </select>
+        </div>
+
+        <!-- Photos -->
+        <div class="field full">
+          <label>Photos du collage</label>
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('f-photos').click()">
+            <input type="file" id="f-photos" accept="image/*" multiple onchange="handlePhotos(this)">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">
+              <strong>Clique pour ajouter tes photos</strong><br>
+              ou glisse-dépose ici · JPG, PNG, WEBP
+            </div>
+          </div>
+          <div class="preview-grid" id="preview-grid"></div>
+        </div>
+
+        <!-- Produits -->
+        <div class="field full">
+          <div class="products-section">
+            <div class="products-head">
+              <span>Produits linkés</span>
+              <button class="btn-add-prod" onclick="addProduct()">+ Ajouter</button>
+            </div>
+            <div class="prod-list" id="prod-list">
+              <!-- produits dynamiques -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="field full">
+          <div class="btn-row">
+            <button class="btn-draft" onclick="saveCard('draft')">Brouillon</button>
+            <button class="btn-publish" onclick="saveCard('published')">✨ Publier</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ LISTE des looks publiés ═══ -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Mes looks</h2>
+      <span class="count" id="pub-count">0 publiés</span>
+    </div>
+    <div class="panel-body">
+      <div class="pub-list" id="pub-list">
+        <div class="empty-state">
+          <div class="empty-icon">🌸</div>
+          <p>Aucun look publié pour l'instant.<br>Ajoute ton premier look à gauche !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── SUPABASE ───
+  const SUPA_URL = 'https://heovjhypqrpsgtjudbwb.supabase.co';
+  const SUPA_KEY = 'sb_publishable_EYnqM7igfM2oVNAENbT8lw_RmUmyIJC';
+
+  async function sbFetch(path, options = {}) {
+    const res = await fetch(SUPA_URL + path, {
+      ...options,
+      headers: {
+        'apikey': SUPA_KEY,
+        'Authorization': 'Bearer ' + SUPA_KEY,
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      }
+    });
+    if (!res.ok) { const e = await res.text(); console.error('Supabase error:', e); return null; }
+    const text = await res.text();
+    return text ? JSON.parse(text) : [];
+  }
+
+  async function getCards() {
+    const data = await sbFetch('/rest/v1/looks?order=created_at.desc');
+    return data || [];
+  }
+
+  // ─── PHOTOS ───
+  let currentPhotos = []; // { name, dataUrl }
+
+  function handlePhotos(input) {
+    const files = Array.from(input.files);
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        currentPhotos.push({ name: file.name, dataUrl: e.target.result });
+        renderPreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPreviews() {
+    const grid = document.getElementById('preview-grid');
+    grid.innerHTML = currentPhotos.map((p, i) => `
+      <div class="preview-item">
+        <img src="${p.dataUrl}" alt="">
+        <button class="del-img" onclick="removePhoto(${i})">×</button>
+      </div>
+    `).join('');
+  }
+
+  function removePhoto(i) {
+    currentPhotos.splice(i, 1);
+    renderPreviews();
+  }
+
+  // Drag & drop
+  const zone = document.getElementById('upload-zone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag');
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        currentPhotos.push({ name: file.name, dataUrl: ev.target.result });
+        renderPreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  // ─── PRODUITS ───
+  let prodCount = 0;
+
+  function addProduct() {
+    const id = ++prodCount;
+    const list = document.getElementById('prod-list');
+    const div = document.createElement('div');
+    div.className = 'prod-item';
+    div.id = `prod-${id}`;
+    div.innerHTML = `
+      <button class="prod-delete" onclick="document.getElementById('prod-${id}').remove()">×</button>
+      <input type="text" placeholder="Nom du produit" data-field="name">
+      <input type="text" placeholder="Marque (Zara, H&M…)" data-field="brand">
+      <input type="text" placeholder="Prix (ex: 29,99€)" data-field="price">
+      <input type="url" placeholder="Lien affilié (href)" data-field="link">
+      <div class="prod-photo-zone">
+        <img class="prod-photo-thumb" id="prod-thumb-${id}" src="" alt="">
+        <label class="prod-photo-btn">
+          📷 Photo produit
+          <input type="file" accept="image/*" style="display:none" onchange="handleProdPhoto(this, ${id})">
+        </label>
+      </div>
+    `;
+    list.appendChild(div);
+  }
+
+  function getProducts() {
+    return Array.from(document.querySelectorAll('.prod-item')).map(item => {
+      const thumb = item.querySelector('.prod-photo-thumb');
+      return {
+        name: item.querySelector('[data-field="name"]').value,
+        brand: item.querySelector('[data-field="brand"]').value,
+        price: item.querySelector('[data-field="price"]').value,
+        link: item.querySelector('[data-field="link"]').value,
+        photo: thumb && thumb.src && thumb.style.display !== 'none' ? thumb.src : null,
+      };
+    }).filter(p => p.name);
+  }
+
+  // ─── PROD PHOTO ───
+  function handleProdPhoto(input, id) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const thumb = document.getElementById('prod-thumb-' + id);
+      if (thumb) { thumb.src = e.target.result; thumb.style.display = 'block'; }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // ─── EDIT STATE ───
+  let editingId = null;
+
+  function cancelEdit() {
+    editingId = null;
+    document.getElementById('edit-mode-bar').classList.remove('visible');
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-tiktok').value = '';
+    document.getElementById('f-views').value = '';
+    document.getElementById('prod-list').innerHTML = '';
+    currentPhotos = [];
+    renderPreviews();
+    prodCount = 0;
+    addProduct();
+  }
+
+  async function editCard(id) {
+    const cards = await getCards();
+    const card = cards.find(c => c.id === id);
+    if (!card) return;
+
+    editingId = id;
+    document.getElementById('edit-mode-bar').classList.add('visible');
+
+    // Fill form fields
+    document.getElementById('f-title').value = card.title || '';
+    document.getElementById('f-tiktok').value = card.tiktok_url || '';
+    document.getElementById('f-views').value = card.views || '';
+    document.getElementById('f-season').value = card.season || 'Printemps 2025';
+
+    // Restore photos
+    currentPhotos = card.photos || [];
+    renderPreviews();
+
+    // Restore products
+    document.getElementById('prod-list').innerHTML = '';
+    prodCount = 0;
+    (card.products || []).forEach(p => {
+      const id2 = ++prodCount;
+      const list = document.getElementById('prod-list');
+      const div = document.createElement('div');
+      div.className = 'prod-item';
+      div.id = 'prod-' + id2;
+      div.innerHTML = '<button class="prod-delete" onclick="document.getElementById(\'prod-' + id2 + '\').remove()">×</button>'
+        + '<input type="text" placeholder="Nom du produit" data-field="name" value="' + (p.name||'').replace(/"/g,'&quot;') + '">'
+        + '<input type="text" placeholder="Marque (Zara, H&M…)" data-field="brand" value="' + (p.brand||'').replace(/"/g,'&quot;') + '">'
+        + '<input type="text" placeholder="Prix (ex: 29,99€)" data-field="price" value="' + (p.price||'').replace(/"/g,'&quot;') + '">'
+        + '<input type="url" placeholder="Lien affilié (href)" data-field="link" value="' + (p.link||'') + '">'
+        + '<div class="prod-photo-zone">'
+        + '<img class="prod-photo-thumb" id="prod-thumb-' + id2 + '" src="' + (p.photo||'') + '" alt="" style="' + (p.photo ? 'display:block' : 'display:none') + '">'
+        + '<label class="prod-photo-btn">📷 Photo produit<input type="file" accept="image/*" style="display:none" onchange="handleProdPhoto(this,' + id2 + ')"></label>'
+        + '</div>';
+      list.appendChild(div);
+    });
+
+    // Scroll to form
+    document.getElementById('f-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Look chargé — modifie et publie');
+  }
+
+  // ─── SAVE CARD ───
+  async function saveCard(status) {
+    const title = document.getElementById('f-title').value.trim();
+    if (!title) { showToast('Ajoute un titre !', 'error'); return; }
+
+    const card = {
+      title,
+      tiktok_url: document.getElementById('f-tiktok').value,
+      views: document.getElementById('f-views').value,
+      season: document.getElementById('f-season').value,
+      photos: currentPhotos,
+      products: getProducts(),
+      status,
+    };
+
+    let result;
+    if (editingId) {
+      result = await sbFetch('/rest/v1/looks?id=eq.' + editingId, {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify(card)
+      });
+    } else {
+      result = await sbFetch('/rest/v1/looks', {
+        method: 'POST',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify(card)
+      });
+    }
+
+    if (!result) { showToast('Erreur lors de la sauvegarde', 'error'); return; }
+    editingId = null;
+    document.getElementById('edit-mode-bar').classList.remove('visible');
+
+    // Reset form
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-tiktok').value = '';
+    document.getElementById('f-views').value = '';
+    document.getElementById('prod-list').innerHTML = '';
+    currentPhotos = [];
+    renderPreviews();
+    prodCount = 0;
+
+    showToast(status === 'published' ? '✨ Look publié !' : '📝 Brouillon sauvegardé');
+    await renderList();
+    await updateStats();
+  }
+
+  // ─── RENDER LIST ───
+  async function renderList() {
+    const cards = await getCards();
+    const list = document.getElementById('pub-list');
+    const published = cards.filter(c => c.status === 'published');
+
+    document.getElementById('pub-count').textContent = published.length + ' publiés';
+
+    if (!cards.length) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">🌸</div><p>Aucun look publié pour l\'instant.<br>Ajoute ton premier look à gauche !</p></div>';
+      return;
+    }
+
+    list.innerHTML = cards.map(card => {
+      const thumb = card.photos && card.photos[0]
+        ? '<img src="' + card.photos[0].dataUrl + '" alt="">'
+        : '🩰';
+      const meta = (card.status === 'published' ? '✅ Publié' : '📝 Brouillon')
+        + ' · ' + (card.products ? card.products.length : 0) + ' produit(s)'
+        + ' · ' + (card.created_at ? new Date(card.created_at).toLocaleDateString('fr-FR') : '');
+      return '<div class="pub-item">'
+        + '<div class="pub-thumb">' + thumb + '</div>'
+        + '<div class="pub-info">'
+        + '<div class="pub-title">' + card.title + '</div>'
+        + '<div class="pub-meta">' + meta + '</div>'
+        + '</div>'
+        + '<div class="pub-actions">'
+        + '<button class="btn-edit" onclick="editCard(' + card.id + ')">✏️</button>'
+        + '<button class="btn-del" onclick="deleteCard(' + card.id + ')">🗑</button>'
+        + '</div></div>';
+    }).join('');
+  }
+
+  async function deleteCard(id) {
+    if (!confirm('Supprimer ce look ?')) return;
+    await sbFetch('/rest/v1/looks?id=eq.' + id, { method: 'DELETE' });
+    showToast('Look supprimé');
+    await renderList();
+    await updateStats();
+  }
+
+  // ─── STATS ───
+  async function updateStats() {
+    const cards = await getCards();
+    const published = cards.filter(c => c.status === 'published');
+    document.getElementById('stat-looks').textContent = published.length;
+    document.getElementById('stat-products').textContent =
+      published.reduce((acc, c) => acc + (c.products ? c.products.length : 0), 0);
+  }
+
+  // ─── TOAST ───
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type === 'error' ? ' error' : '');
+    setTimeout(() => t.className = 'toast', 2800);
+  }
+
+  // ─── INIT ───
+  (async () => { await renderList(); await updateStats(); })();
+  addProduct(); // un produit par défaut
+</script>
+
+</body>
+</html>

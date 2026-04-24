@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByMia — Mode & Style Minimaliste</title>
+<meta name="description" content="Blog mode et style minimaliste par Mia. Tenues, capsule wardrobe, sélections affiliation et conseils style depuis Paris.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  padding-top: var(--nav-h);
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 4rem 6rem 5rem;
+}
+.hero-left .eyebrow { animation: fadeUp 0.8s ease both 0.2s; opacity:0; }
+
+.hero-title {
+  font-size: clamp(3.8rem, 5.5vw, 6rem);
+  line-height: 1.02;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.9s ease both 0.35s; opacity:0;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+
+.hero-sub {
+  font-size: 0.92rem; font-weight: 300; line-height: 1.9;
+  color: var(--muted); max-width: 400px; margin-bottom: 3rem;
+  animation: fadeUp 0.9s ease both 0.5s; opacity:0;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 2rem;
+  animation: fadeUp 0.9s ease both 0.65s; opacity:0;
+}
+
+.hero-right {
+  position: relative; overflow: hidden;
+  animation: fadeIn 1.2s ease both 0.2s; opacity:0;
+}
+
+.hero-img {
+  width: 100%; height: 100%;
+  background: linear-gradient(150deg, var(--beige) 0%, var(--sand) 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* Elegant fashion silhouette illustration */
+.silhouette-wrap {
+  position: relative;
+  width: 220px; height: 420px;
+}
+.sil-body {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 130px; height: 300px;
+  background: var(--soft);
+  border-radius: 65px 65px 20px 20px;
+}
+.sil-head {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 60px;
+  background: var(--soft); border-radius: 50%;
+}
+.sil-neck {
+  position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 24px; background: var(--soft);
+}
+.sil-skirt {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 190px; height: 160px;
+  background: var(--soft);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  opacity: 0.85;
+}
+.sil-detail {
+  position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+  width: 2px; height: 60px; background: var(--accent); opacity: 0.5;
+}
+
+.hero-tag {
+  position: absolute; top: 3rem; right: 3rem;
+  background: var(--cream); border: 1px solid var(--beige);
+  padding: 0.8rem 1.3rem;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--muted);
+  border-radius: var(--radius);
+}
+
+.hero-badge {
+  position: absolute; bottom: 3rem; left: -2rem;
+  background: var(--charcoal); color: var(--cream);
+  padding: 1.4rem 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic; line-height: 1.5;
+  max-width: 230px;
+  box-shadow: 0 12px 40px rgba(28,28,26,0.2);
+}
+
+.hero-scroll-hint {
+  position: absolute; bottom: 3rem; right: 3rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+.hero-scroll-hint::after {
+  content: ''; width: 1px; height: 44px; background: rgba(255,255,255,0.3);
+  animation: scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   { transform: scaleY(0); transform-origin: top; opacity:1; }
+  49%  { transform: scaleY(1); transform-origin: top; opacity:1; }
+  50%  { transform: scaleY(1); transform-origin: bottom; opacity:1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity:0; }
+}
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--charcoal);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker {
+  display: inline-block;
+  animation: tickerMove 22s linear infinite;
+}
+.ticker span {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em;
+  text-transform: uppercase; color: rgba(248,245,240,0.5);
+  margin: 0 2.5rem;
+}
+.ticker span.accent { color: var(--accent); }
+@keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── FEATURED ARTICLES ── */
+.featured { padding: var(--section-pad); }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.article-card {
+  display: block; text-decoration: none; color: inherit;
+  position: relative; overflow: hidden;
+  border-radius: var(--radius);
+  transition: transform 0.4s ease;
+}
+.article-card:hover { transform: translateY(-5px); }
+.article-card:hover .card-img { transform: scale(1.04); }
+
+.card-img {
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.article-card.big .card-img { height: 520px; object-fit: cover; }
+.article-card.small .card-img { height: 252px; object-fit: cover; }
+
+.card-img-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: flex-end;
+  justify-content: flex-start;
+  padding: 2rem;
+}
+
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(28,28,26,0.75) 0%, transparent 55%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2rem;
+}
+
+.card-cat {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300; line-height: 1.2;
+  color: var(--cream);
+}
+.article-card.small .card-title { font-size: 1.15rem; }
+.card-date {
+  margin-top: 0.5rem;
+  font-size: 0.62rem; font-weight: 300; color: rgba(248,245,240,0.55);
+}
+
+.right-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ── COUPS DE COEUR PREVIEW ── */
+.faves-preview { padding: 0 5rem 7rem; }
+
+.faves-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+
+.fave-card {
+  display: block; text-decoration: none; color: inherit;
+  transition: transform 0.35s ease;
+}
+.fave-card:hover { transform: translateY(-6px); }
+.fave-card:hover .fave-thumb { box-shadow: 0 16px 40px rgba(28,28,26,0.12); }
+
+.fave-thumb {
+  width: 100%; aspect-ratio: 3/4;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.4rem; position: relative;
+  transition: box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.fave-label {
+  position: absolute; top: 0.8rem; left: 0.8rem;
+  background: var(--charcoal); color: var(--cream);
+  font-size: 0.54rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 0.3rem 0.65rem;
+}
+
+.fave-brand {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+  margin: 1rem 0 0.4rem;
+}
+.fave-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem; font-weight: 400; line-height: 1.3;
+  margin-bottom: 0.45rem;
+}
+.fave-price { font-size: 0.82rem; font-weight: 300; color: var(--accent); }
+
+/* ── STYLE GUIDE BAND ── */
+.style-band {
+  background: var(--beige);
+  padding: 6rem 5rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+.style-band-text h2 { font-size: clamp(2.2rem, 3.5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.style-band-text h2 em { font-style: italic; color: var(--accent); }
+.style-band-text p { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: var(--muted); margin-bottom: 2.5rem; }
+
+.style-band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.style-mini {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE CONTENT -->
+<main style="padding-top:0;">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="eyebrow">Mode · Style · Minimalisme</span>
+      <h1 class="hero-title">
+        Le style,<br>c'est une<br><em>attitude.</em>
+      </h1>
+      <p class="hero-sub">
+        Bienvenue sur ByMia — votre référence mode minimaliste. Tenues du quotidien, capsule wardrobe et sélections soigneusement choisies.
+      </p>
+      <div class="hero-actions">
+        <a href="blog.html" class="btn btn-dark">Lire le blog</a>
+        <a href="coups.html" class="text-link">Voir mes sélections →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img">
+        <img src="images/Cover accueil 2.jpg" style="width:100%; height:100%; object-fit:cover; object-position:20% 15%; transform:scale(0.85); transform-origin:top center;">
+        </div>
+        <div class="hero-tag">✦ Nouveau chaque semaine</div>
+        <div class="hero-badge">"Le meilleur style est celui qu'on ne remarque pas — il fait partie de toi."</div>
+        <div class="hero-scroll-hint">Défiler</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Mode Minimaliste</span><span class="accent">✦</span>
+      <span>Capsule Wardrobe</span><span class="accent">✦</span>
+      <span>Style Intemporel</span><span class="accent">✦</span>
+      <span>Tenues du Quotidien</span><span class="accent">✦</span>
+      <span>Affiliation & Sélections</span><span class="accent">✦</span>
+      <span>ByMia Paris</span><span class="accent">✦</span>
+      <span>Mode Minimaliste</span><span class="accent">✦</span>
+      <span>Capsule Wardrobe</span><span class="accent">✦</span>
+      <span>Style Intemporel</span><span class="accent">✦</span>
+      <span>Tenues du Quotidien</span><span class="accent">✦</span>
+      <span>Affiliation & Sélections</span><span class="accent">✦</span>
+      <span>ByMia Paris</span><span class="accent">✦</span>
+    </div>
+  </div>
+
+  <!-- ARTICLES FEATURED — désactivé temporairement -->
+
+  <!-- COUPS DE COEUR -->
+  <section class="faves-preview">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Affiliation & Sélections</span>
+        <h2>Mes coups<br>de <em>cœur</em></h2>
+      </div>
+      <a href="coups.html" class="text-link">Toutes mes sélections →</a>
+    </div>
+    <div class="faves-grid">
+      <a href="coups.html" class="fave-card anim-up d1">
+        <div class="fave-thumb placeholder-warm">
+          <img src="images/EZwear rose.png" style="width:100%; height:100%; object-fit:cover;">
+          <span class="fave-label">Mode</span>
+        </div>
+        <p class="fave-brand">Shein</p>
+        <h3 class="fave-name">EZwear 2 pièces survêtement</h3>
+        <p class="fave-price">19,49 €</p>
+      </a>
+      <a href="coups.html" class="fave-card anim-up d2">
+        <div class="fave-thumb placeholder-stone">
+          <img src="images/Ballerines plates en dentelle.png" style="width:100%; height:100%; object-fit:cover;">
+          <span class="fave-label">Accessoire</span>
+        </div>
+        <p class="fave-brand">Shein</p>
+        <h3 class="fave-name">Ballerines plates Babies à bout carré en dentelle florale</h3>
+        <p class="fave-price">5,30 €</p>
+      </a>
+      <a href="coups.html" class="fave-card anim-up d3">
+        <div class="fave-thumb placeholder-blush">
+          <img src="images/Chemise bleu.png" style="width:100%; height:100%; object-fit:cover;">
+          <span class="fave-label">Chaussures</span>
+        </div>
+        <p class="fave-brand">Shein</p>
+        <h3 class="fave-name">Chemise à manche Longues rayée bleu</h3>
+        <p class="fave-price">12,99 €</p>
+      </a>
+      <a href="coups.html" class="fave-card anim-up d4">
+        <div class="fave-thumb placeholder-sage">
+          <img src="images/Sac minimaliste marron.png" style="width:100%; height:100%; object-fit:cover;">
+          <span class="fave-label">Accessoire</span>
+        </div>
+        <p class="fave-brand">Shein</p>
+        <h3 class="fave-name">Sac d'épaule minimaliste</h3>
+        <p class="fave-price">5,06 €</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- STYLE GUIDE BAND -->
+  <section class="style-band">
+    <div class="style-band-text anim-up d2">
+      <span class="eyebrow">Le concept ByMia</span>
+      <h2>La mode, <em>sans</em><br>le superflu.</h2>
+      <p>Je crois que le style ne devrait pas être compliqué. Moins de pièces, mais meilleures. Des tenues qui fonctionnent pour vrai — pas juste sur Pinterest.</p>
+      <a href="apropos.html" class="btn btn-outline">En savoir plus sur Mia</a>
+    </div>
+    <div class="style-band-grid anim-up d3">
+      <div class="style-mini" style="background-image:url('images/photo1.jpg'); background-size:cover; background-position:center;"></div>
+      <div class="style-mini" style="background-image:url('images/photo2.jpg'); background-size:cover; background-position:center;"></div>
+      <div class="style-mini" style="background-image:url('images/photo3.jpg'); background-size:cover; background-position:center;"></div>
+      <div class="style-mini" style="background-image:url('images/photo4.jpg'); background-size:cover; background-position:center;"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-text">
+      <span class="eyebrow">Newsletter</span>
+      <h2>Chaque semaine,<br><em>l'essentiel</em> de la mode.</h2>
+      <p>Tenues, sélections et conseils style dans votre boîte mail. Sans spam.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="handleNews(event)">
+      <input type="email" placeholder="votre@email.com" required>
+      <button type="submit">S'abonner</button>
+    </form>
+  </section>
+
+  <!-- PINTEREST BAND -->
+  <section class="pinterest-band">
+    <div>
+      <span class="eyebrow" style="color:rgba(248,245,240,0.5);">Retrouvez-moi sur</span>
+      <h2>Encore plus d'inspiration<br>sur <em>Pinterest</em></h2>
+      <p>Des milliers d'épingles mode & style minimaliste vous attendent sur mon compte.</p>
+    </div>
+    <a href="https://fr.pinterest.com/miakks_/" target="_blank" class="btn btn-pinterest" style="flex-shrink:0;">
+      <svg class="p-icon" viewBox="0 0 24 24" width="18" height="18"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Suivre sur Pinterest
+    </a>
+  </section>
+
+</main>
+
+<script src="shared.js"></script>
+<script>
+function handleNews(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Merci !';
+  btn.style.background = '#5a8a5a';
+  setTimeout(() => { btn.textContent = "S'abonner"; btn.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>

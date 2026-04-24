@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manteaux Printemps 2025 — Ma Sélection | ByMia</title>
+<meta name="description" content="Ma sélection de manteaux printemps 2025 : trench classique, blazer oversize et manteau léger. Les pièces intemporelles à adopter maintenant.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── ARTICLE HERO ── */
+.article-hero {
+  padding-top: var(--nav-h);
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.article-hero-left {
+  background: var(--charcoal);
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.article-hero-right {
+  background: var(--beige);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem;
+  position: relative;
+  overflow: hidden;
+}
+.article-hero-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(212,200,184,0.5));
+}
+
+.article-meta {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.article-cat {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.35rem 0.8rem;
+}
+.article-date {
+  font-size: 0.7rem; font-weight: 300;
+  color: rgba(248,245,240,0.45);
+}
+.article-read {
+  font-size: 0.7rem; font-weight: 300;
+  color: rgba(248,245,240,0.45);
+}
+
+.article-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--cream); margin-bottom: 1.5rem;
+}
+.article-title em { font-style: italic; color: var(--accent); }
+
+.article-intro-short {
+  font-size: 0.92rem; font-weight: 300; line-height: 1.9;
+  color: rgba(248,245,240,0.6); max-width: 420px;
+}
+
+/* ── ARTICLE BODY ── */
+.article-body {
+  max-width: 740px; margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.article-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300; line-height: 1.6;
+  color: var(--soft); margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--beige);
+}
+.article-lead em { font-style: italic; color: var(--accent); }
+
+.article-text p {
+  font-size: 0.95rem; font-weight: 300; line-height: 1.95;
+  color: var(--muted); margin-bottom: 1.5rem;
+}
+.article-text p strong { font-weight: 500; color: var(--charcoal); }
+
+.article-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; line-height: 1.1;
+  color: var(--charcoal); margin: 4rem 0 1.5rem;
+}
+.article-h2 em { font-style: italic; color: var(--accent); }
+
+.article-h3 {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent);
+  margin: 2.5rem 0 1rem;
+}
+
+/* ── PRODUCT CARDS INLINE ── */
+.product-inline {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 2rem; align-items: start;
+  border: 1px solid var(--beige);
+  border-radius: 4px; padding: 2rem;
+  margin: 2.5rem 0; transition: border-color 0.25s;
+  text-decoration: none; color: inherit;
+}
+.product-inline:hover { border-color: var(--accent); }
+
+.product-inline-img {
+  width: 200px; aspect-ratio: 3/4;
+  background: var(--beige);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; flex-shrink: 0;
+  overflow: hidden;
+}
+.product-inline-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.product-inline-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300;
+  color: var(--beige); line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.product-inline-brand {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.product-inline-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; line-height: 1.2;
+  margin-bottom: 0.8rem; color: var(--charcoal);
+}
+.product-inline-desc {
+  font-size: 0.85rem; font-weight: 300; line-height: 1.8;
+  color: var(--muted); margin-bottom: 1.2rem;
+}
+.product-inline-footer {
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.product-inline-price {
+  font-size: 1rem; font-weight: 300; color: var(--accent);
+}
+.product-inline-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--charcoal);
+  border-bottom: 1px solid var(--charcoal);
+  padding-bottom: 2px; transition: all 0.22s;
+}
+.product-inline:hover .product-inline-btn {
+  color: var(--accent); border-color: var(--accent);
+}
+.affil-note {
+  font-size: 0.7rem; font-weight: 300; color: var(--muted);
+  font-style: italic;
+}
+
+/* ── STYLE TIP BOX ── */
+.style-tip {
+  background: var(--beige);
+  border-left: 3px solid var(--accent);
+  padding: 1.8rem 2rem; margin: 3rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.style-tip-label {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.7rem; display: block;
+}
+.style-tip p {
+  font-size: 0.9rem; font-weight: 300; line-height: 1.8;
+  color: var(--soft); margin: 0 !important;
+}
+.style-tip p strong { font-weight: 500; }
+
+/* ── SUMMARY TABLE ── */
+.summary-table {
+  width: 100%; border-collapse: collapse;
+  margin: 3rem 0; font-size: 0.85rem;
+}
+.summary-table th {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0.8rem 1rem; text-align: left;
+  border-bottom: 2px solid var(--beige);
+}
+.summary-table td {
+  padding: 1rem; border-bottom: 1px solid var(--beige);
+  font-weight: 300; color: var(--soft); vertical-align: middle;
+}
+.summary-table tr:hover td { background: rgba(232,224,213,0.3); }
+.summary-table .td-name { font-weight: 400; color: var(--charcoal); }
+.summary-table a {
+  color: var(--accent); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border-bottom: 1px solid rgba(184,154,120,0.4);
+  padding-bottom: 1px;
+}
+
+/* ── CONCLUSION ── */
+.conclusion {
+  background: var(--charcoal);
+  padding: 5rem; margin-top: 6rem;
+  text-align: center;
+}
+.conclusion h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 300;
+  color: var(--cream); line-height: 1.2; margin-bottom: 1.2rem;
+}
+.conclusion h2 em { font-style: italic; color: var(--accent); }
+.conclusion p {
+  font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+  color: rgba(248,245,240,0.55); max-width: 480px;
+  margin: 0 auto 2.5rem;
+}
+
+/* ── RELATED ── */
+.related { padding: 6rem 5rem; }
+.related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.related-card {
+  display: block; text-decoration: none; color: inherit;
+  transition: transform 0.3s;
+}
+.related-card:hover { transform: translateY(-5px); }
+.related-img {
+  width: 100%; aspect-ratio: 4/3;
+  border-radius: 2px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 3rem; margin-bottom: 1rem;
+}
+.related-cat {
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
+}
+.related-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 400; line-height: 1.3;
+  color: var(--charcoal);
+}
+
+/* ── SHARE ── */
+.share-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 2rem 0; border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige); margin: 4rem 0 2rem;
+}
+.share-label {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+}
+.share-btn {
+  padding: 0.55rem 1.2rem; border-radius: 50px;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--beige); color: var(--muted);
+  transition: all 0.22s; cursor: pointer; background: transparent;
+}
+.share-btn:hover { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+.share-btn.pinterest:hover { background: #e60023; border-color: #e60023; }
+</style>
+</head>
+<body>
+<main>
+
+<!-- HERO -->
+<section class="article-hero">
+  <div class="article-hero-left anim-up d1">
+    <div class="article-meta">
+      <span class="article-cat">Mode</span>
+      <span class="article-date">Avril 2025</span>
+      <span class="article-read">7 min de lecture</span>
+    </div>
+    <h1 class="article-title">
+      5 manteaux<br>printemps à<br>adopter <em>maintenant.</em>
+    </h1>
+    <p class="article-intro-short">
+      Trench classique, blazer oversize ou manteau léger — ma sélection des pièces qui transforment n'importe quelle tenue de mi-saison.
+    </p>
+  </div>
+  <div class="article-hero-right">
+    <img src="images/Trench printemps.jpg" alt="Mia" style="width:520px; height:520px; object-fit:cover; border-radius:4px;">
+  </div>
+</section>
+
+<!-- BODY -->
+<div class="article-body">
+
+  <p class="article-lead">
+    Le printemps, c'est la saison où l'on remet tout à plat. <em>Finis les doudounes lourdes</em> — place aux pièces légères qui donnent de l'allure sans effort. Voici mes 5 incontournables.
+  </p>
+
+  <div class="article-text">
+    <p>Chaque année à la même période, je me retrouve à fouiller dans mon dressing à la recherche d'une pièce de transition parfaite. Ni trop chaud, ni trop léger. Quelque chose qui <strong>fonctionne à 15°C</strong>, qui habille autant une tenue casual qu'une tenue plus soignée.</p>
+    <p>Après des années à tester (et parfois regretter), j'ai identifié les trois silhouettes qui fonctionnent vraiment au printemps : <strong>le trench</strong>, <strong>le blazer oversize</strong> et <strong>le manteau léger</strong>. Voici ma sélection cette saison.</p>
+  </div>
+
+  <!-- PRODUIT 1 -->
+  <h2 class="article-h2">Les <em>trenchs</em></h2>
+  <div class="article-text">
+    <p>Le trench est la pièce printemps par excellence. Intemporel, élégant, il élève instantanément n'importe quelle tenue. En beige classique ou en version colorée, c'est un investissement qui dure des années.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7ovqa5cqv6" target="_blank" class="product-inline">
+    <img src="images/Trench01.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">01</div>
+      <div class="product-inline-brand">Shein</div>
+      <h3 class="product-inline-name">Trench classique ceinturé</h3>
+      <p class="product-inline-desc">
+        La coupe parfaite — ni trop long ni trop court. La ceinture affine la silhouette et le col rabattable s'adapte à toutes les situations. Ma recommandation numéro 1 pour cette saison.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">26,99 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://onelink.shein.com/2/5m7pb2qsw3y8" target="_blank" class="product-inline">
+    <img src="images/Trench02.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">02</div>
+      <div class="product-inline-brand">Shein</div>
+      <h3 class="product-inline-name">Trench court moderne</h3>
+      <p class="product-inline-desc">
+        Pour celles qui trouvent les trenchs traditionnels trop formels — cette version courte se porte facilement sur un jean ou une robe. Très tendance ce printemps.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">22,99 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="style-tip">
+    <span class="style-tip-label">✦ Conseil style</span>
+    <p>Pour porter le trench avec élégance, <strong>jouez sur les proportions</strong> : avec un pantalon large, optez pour un trench plus court. Avec un jean slim, un trench long allonge parfaitement la silhouette.</p>
+  </div>
+
+  <!-- PRODUIT 2 -->
+  <h2 class="article-h2">Les <em>blazers</em> oversize</h2>
+  <div class="article-text">
+    <p>Le blazer oversize est la pièce la plus polyvalente du printemps. Il remplace avantageusement une veste, se porte ouvert sur un t-shirt ou fermé comme un manteau léger. En lin ou en coton, il respire parfaitement.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7pi1bq7s43" target="_blank" class="product-inline">
+    <img src="images/Blazer Oversize.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">03</div>
+      <div class="product-inline-brand">Shein</div>
+      <h3 class="product-inline-name">Blazer oversize</h3>
+      <p class="product-inline-desc">
+        Le lin est la matière printemps-été par excellence — léger, respirant et élégant même froissé. Ce blazer oversize se porte aussi bien au bureau qu'en soirée décontractée.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">12,38 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="style-tip">
+    <span class="style-tip-label">✦ Conseil style</span>
+    <p>Le blazer oversize se porte <strong>une taille au-dessus</strong> de votre taille habituelle pour un effet vraiment structuré. Avec une robe courte en dessous, l'effet est particulièrement réussi.</p>
+  </div>
+
+  <!-- PRODUIT 3 -->
+  <h2 class="article-h2">Les manteaux <em>légers</em></h2>
+  <div class="article-text">
+    <p>Pour les jours encore frais de début avril, un manteau léger reste indispensable. L'idéal : une coupe droite, une matière fine (laine légère, coton épais) et une couleur neutre qui s'accorde avec tout.</p>
+  </div>
+
+  <a href="https://onelink.shein.com/2/5m7pp5tqticf" target="_blank" class="product-inline">
+    <img src="images/Manteau leger 1.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">04</div>
+      <div class="product-inline-brand">Shein</div>
+      <h3 class="product-inline-name">Manteau droit en laine légère</h3>
+      <p class="product-inline-desc">
+        La coupe droite est la plus flatteuse et la plus intemporelle. En laine légère, ce manteau passe facilement de mars à mai sans jamais donner chaud. Le beige camel est ma couleur préférée pour le printemps.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">14,74 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://onelink.shein.com/2/5m7pyn63cenc" target="_blank" class="product-inline">
+    <img src="images/Manteau en laine.png" style="width:100%; height:100%; object-fit:cover;">
+    <div>
+      <div class="product-inline-num">05</div>
+      <div class="product-inline-brand">Shein</div>
+      <h3 class="product-inline-name">Manteau court en laine</h3>
+      <p class="product-inline-desc">
+        Plus décontracté que le manteau long, cette version courte en laine est parfaite pour le quotidien. Facile à porter, facile à laver — un basique que j'utilise tout le printemps.
+      </p>
+      <div class="product-inline-footer">
+        <span class="product-inline-price">31,99 €</span>
+        <span class="product-inline-btn">Voir le produit →</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- TABLEAU RÉCAP -->
+  <h2 class="article-h2">Le récap <em>rapide</em></h2>
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Pièce</th>
+        <th>Style</th>
+        <th>Budget</th>
+        <th>Lien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td class="td-name">Trench classique ceinturé</td>
+        <td>Élégant</td>
+        <td>26,99 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7ovqa5cqv6" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td class="td-name">Trench court moderne</td>
+        <td>Casual chic</td>
+        <td>22,99 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7pb2qsw3y8" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td class="td-name">Blazer oversize</td>
+        <td>Polyvalent</td>
+        <td>12,38 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7pi1bq7s43" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td class="td-name">Manteau ample à manches raglan</td>
+        <td>Minimaliste</td>
+        <td>14,74 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7pp5tqticf" target="_blank">Voir →</a></td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td class="td-name">Manteau court ample en laine</td>
+        <td>Décontracté</td>
+        <td>31,99 €</td>
+        <td><a href="https://onelink.shein.com/2/5m7pyn63cenc" target="_blank">Voir →</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="affil-note">* Liens affiliés — si vous achetez via mes liens, je touche une petite commission sans frais supplémentaires pour vous. Merci pour votre soutien ! 🌿</p>
+
+  <!-- SHARE -->
+  <div class="share-bar">
+    <span class="share-label">Partager</span>
+    <a href="https://pinterest.com/pin/create/button/?url=https://bymia.netlify.app/manteaux-printemps.html" target="_blank" class="share-btn pinterest">Pinterest</a>
+    <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href);this.textContent='✓ Copié !';setTimeout(()=>this.textContent='Copier le lien',2000)">Copier le lien</button>
+  </div>
+
+</div>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <h2>Trouvé votre<br>manteau <em>printemps ?</em></h2>
+  <p>Dites-moi en commentaire quelle pièce vous a le plus tentée ! Et retrouvez toutes mes sélections mode sur la page Coups de cœur.</p>
+  <a href="coups.html" class="btn btn-accent" style="display:inline-flex;">Voir toutes mes sélections</a>
+</section>
+
+<!-- ARTICLES LIÉS -->
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-text">
+    <span class="eyebrow">Newsletter</span>
+    <h2>Ne ratez aucune<br><em>sélection.</em></h2>
+    <p>Chaque semaine dans votre boîte mail.</p>
+  </div>
+  <form class="newsletter-form" onsubmit="handleNews(event)">
+    <input type="email" placeholder="votre@email.com" required>
+    <button type="submit">S'abonner</button>
+  </form>
+</section>
+
+</main>
+<script src="shared.js"></script>
+<script>
+function handleNews(e) {
+  e.preventDefault();
+  const b = e.target.querySelector('button');
+  b.textContent = '✓ Merci !'; b.style.background = '#5a8a5a';
+  setTimeout(() => { b.textContent = "S'abonner"; b.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/index.html     /          301
+/blog.html      /blog      301
+/coups.html     /coups     301
+/apropos.html   /apropos   301
+/contact.html   /contact   301
+/manteaux-printemps.html  /manteaux-printemps  301
+/sacs-printemps.html      /sacs-printemps      301
+
+/blog        /blog.html        200
+/coups       /coups.html       200
+/apropos     /apropos.html     200
+/contact     /contact.html     200
+/manteaux-printemps  /manteaux-printemps.html  200
+/sacs-printemps      /sacs-printemps.html      200

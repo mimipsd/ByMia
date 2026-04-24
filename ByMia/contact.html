@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — ByMia</title>
+<meta name="description" content="Contactez Mia pour une collaboration, une question ou juste pour dire bonjour.">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-wrap {
+  padding-top: var(--nav-h);
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;
+}
+
+/* LEFT */
+.contact-left {
+  background: var(--charcoal);
+  padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-left .eyebrow { color: var(--accent); }
+.contact-left h1 {
+  font-size: clamp(3rem, 5vw, 5.5rem); line-height: 1.05;
+  color: var(--cream); margin-bottom: 1.5rem;
+}
+.contact-left h1 em { font-style: italic; color: var(--accent); }
+.contact-left > p { font-size: 0.92rem; font-weight: 300; line-height: 1.9; color: rgba(248,245,240,0.55); margin-bottom: 4rem; max-width: 380px; }
+
+.contact-infos { display: flex; flex-direction: column; gap: 2rem; }
+.contact-info-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.contact-info-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(248,245,240,0.06);
+  border: 1px solid rgba(248,245,240,0.1);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.contact-info-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.35rem; }
+.contact-info-val { font-size: 0.88rem; font-weight: 300; color: rgba(248,245,240,0.75); }
+
+.social-row { display: flex; gap: 1rem; margin-top: 4rem; }
+.social-btn {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; border-radius: var(--radius);
+  border: 1px solid rgba(248,245,240,0.15);
+  color: rgba(248,245,240,0.6); text-decoration: none;
+  transition: all 0.22s;
+}
+.social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* RIGHT */
+.contact-right {
+  background: var(--cream); padding: 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-right h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.contact-right h2 em { font-style: italic; color: var(--accent); }
+.contact-right > p { font-size: 0.84rem; font-weight: 300; color: var(--muted); margin-bottom: 3rem; line-height: 1.7; }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.9rem 1.2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem; font-weight: 300;
+  background: var(--white); color: var(--charcoal);
+  border: 1px solid var(--beige);
+  border-radius: var(--radius); outline: none;
+  transition: border-color 0.22s;
+  width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-group select { cursor: pointer; }
+
+.form-check { display: flex; align-items: flex-start; gap: 0.8rem; }
+.form-check input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+.form-check label { font-size: 0.78rem; font-weight: 300; color: var(--muted); line-height: 1.6; cursor: pointer; }
+
+.form-submit { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+.form-submit .btn { padding: 1.1rem 2.5rem; }
+.form-note { font-size: 0.72rem; font-weight: 300; color: var(--muted); }
+
+/* SUCCESS */
+.success-msg {
+  display: none; background: rgba(90,138,90,0.1); border: 1px solid rgba(90,138,90,0.3);
+  padding: 1.5rem; border-radius: var(--radius); text-align: center;
+  font-size: 0.9rem; font-weight: 300; color: #3a6a3a;
+}
+
+/* FAQ */
+.faq { padding: 8rem 5rem; }
+.faq h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 3rem; }
+.faq h2 em { font-style: italic; color: var(--accent); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.faq-item {
+  padding: 2rem; border: 1px solid var(--beige); border-radius: var(--radius);
+  cursor: pointer; transition: border-color 0.22s;
+}
+.faq-item:hover { border-color: var(--accent); }
+.faq-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 400; margin-bottom: 0.8rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); flex-shrink: 0; }
+.faq-a { font-size: 0.84rem; font-weight: 300; line-height: 1.8; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="contact-wrap">
+
+    <!-- LEFT -->
+    <div class="contact-left anim-up d1">
+      <span class="eyebrow">Me contacter</span>
+      <h1>Dis<br><em>bonjour.</em></h1>
+      <p>Une collaboration, une question, une suggestion ? Je lis tous mes messages et réponds sous 48h.</p>
+
+      <div class="contact-infos">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <span class="contact-info-label">Email</span>
+            <span class="contact-info-val">smilia.fdr@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <span class="contact-info-label">Localisation</span>
+            <span class="contact-info-val">Paris, France</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">⏱️</div>
+          <div>
+            <span class="contact-info-label">Délai de réponse</span>
+            <span class="contact-info-val">Sous 48 heures ouvrées</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="https://fr.pinterest.com/miakks_/" target="_blank" class="social-btn">Pinterest</a>
+        <a href="https://www.tiktok.com/@mimishoplive2?_r=1&_t=ZN-95Scv3o4vos" class="social-btn">TikTok</a>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="contact-right anim-up d2">
+      <h2>Envoyez-moi<br>un <em>message.</em></h2>
+      <p>Remplissez le formulaire ci-dessous et je vous répondrai au plus vite.</p>
+
+      <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" placeholder="Votre prénom" required>
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" placeholder="Votre nom" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="sujet">Sujet</label>
+          <select id="sujet">
+            <option value="">Choisissez un sujet</option>
+            <option>Collaboration / Partenariat</option>
+            <option>Affiliation</option>
+            <option>Question sur un article</option>
+            <option>Question sur un produit</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Dites-moi tout..." required></textarea>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="rgpd" required>
+          <label for="rgpd">J'accepte que mes données soient utilisées pour répondre à ma demande, conformément à la politique de confidentialité de ByMia.</label>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-dark">Envoyer le message</button>
+          <span class="form-note">* Champs obligatoires</span>
+        </div>
+      </form>
+
+      <div class="success-msg" id="success-msg">
+        ✓ Message envoyé ! Je vous réponds sous 48h. Merci 🌿
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Questions fréquentes</span>
+        <h2>Vous vous <em>demandez...</em></h2>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Acceptez-vous les collaborations rémunérées ?</div>
+        <p class="faq-a">Oui, je travaille avec des marques qui partagent mes valeurs. Je suis transparente avec ma communauté et indique systématiquement les contenus sponsorisés.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Comment fonctionnent vos liens affiliés ?</div>
+        <p class="faq-a">Quand vous achetez via un de mes liens, je touche une petite commission — sans aucun coût supplémentaire pour vous. Je ne recommande que des produits que j'aime vraiment.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Puis-je vous soumettre un produit à tester ?</div>
+        <p class="faq-a">Oui ! Contactez-moi via le formulaire avec votre proposition. Je lis tout et reviens vers vous si le produit correspond à mon univers.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Proposez-vous des consultations style ?</div>
+        <p class="faq-a">C'est une idée que j'explore ! Inscrivez-vous à la newsletter pour être informée en premier quand ce service sera disponible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-text">
+      <span class="eyebrow">Newsletter</span>
+      <h2>Restez dans<br>la <em>boucle.</em></h2>
+      <p>Articles, sélections et news mode chaque semaine.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="handleNews(event)">
+      <input type="email" placeholder="votre@email.com" required>
+      <button type="submit">S'abonner</button>
+    </form>
+  </section>
+
+</main>
+<script src="shared.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+function handleNews(e) {
+  e.preventDefault();
+  const b = e.target.querySelector('button');
+  b.textContent = '✓ Merci !'; b.style.background = '#5a8a5a';
+  setTimeout(() => { b.textContent = "S'abonner"; b.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>
